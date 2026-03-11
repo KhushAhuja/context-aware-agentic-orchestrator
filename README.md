@@ -108,53 +108,6 @@ curl -X POST http://localhost:8000/api/v1/chat \
 }
 ```
 
-## Project Structure
-
-```
-src/
-├── api/                    # FastAPI application layer
-│   ├── app.py             # Application factory + lifespan
-│   ├── dependencies.py    # DI for DB sessions
-│   ├── middleware.py       # Request tracing + rate limiting
-│   ├── schemas.py         # Pydantic models
-│   └── routes/
-│       ├── chat.py        # Chat (REST + WebSocket)
-│       ├── documents.py   # Document management
-│       ├── conversations.py
-│       └── health.py
-├── config/
-│   ├── settings.py        # Pydantic Settings (env-based)
-│   └── constants.py       # Enums and constants
-├── db/
-│   ├── engine.py          # Async SQLAlchemy + connection pool
-│   ├── models.py          # ORM models (Document, Chunk, Conversation, Message)
-│   └── migrations/        # Alembic migrations
-├── graph/                  # LangGraph state machine
-│   ├── state.py           # OrchestratorState TypedDict
-│   ├── builder.py         # Graph construction + compilation
-│   ├── edges.py           # Conditional routing functions
-│   ├── memory.py          # Conversation memory (sliding window + summarization)
-│   └── nodes/
-│       ├── intent_classifier.py
-│       ├── retrieval.py
-│       ├── hallucination_guard.py
-│       ├── response_synthesizer.py
-│       └── conversational.py
-├── ingestion/
-│   ├── loader.py          # Multi-format document loaders
-│   ├── chunker.py         # Recursive + semantic chunking
-│   └── pipeline.py        # End-to-end ingestion orchestrator
-├── llm/
-│   ├── provider.py        # LLM client (retry, streaming, token tracking)
-│   └── prompts.py         # All prompt templates
-├── vectorstore/
-│   ├── embedder.py        # Embedding client (batch + retry)
-│   ├── store.py           # Vector store (cosine, MMR, hybrid search)
-│   └── reranker.py        # Cross-encoder re-ranking
-├── main.py                # Uvicorn entry point
-└── cli.py                 # CLI for document ingestion
-```
-
 ## Tech Stack
 
 - **Framework**: FastAPI + Uvicorn
